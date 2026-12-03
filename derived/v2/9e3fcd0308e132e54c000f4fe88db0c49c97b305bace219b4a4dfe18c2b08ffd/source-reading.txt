@@ -1,0 +1,391 @@
+             Counterexamples to Ekene E.’s accumulated sparse-error
+              conjectures and a sharp extension of Barron’s bound
+                                       Haobo Ma∗                      Wenlin Zhang†
+
+                                                 18 November 2026
+
+
+
+                                                        Abstract
+              Ekene E.’s ﬁnite-dimensional and Hilbert-space conjectures in A bound on accumulated PSD
+          contractions, MathOverﬂow question 509794, revision 2, paragraphs 1–2 (2 April 2026) [1], are
+          false: we construct equicorrelated counterexamples and give a sharp accumulated extension of
+          Barron’s pointwise approximation bound (1993, Lemma 1) [3]. The harmonic upper bound    √has
+          sharp leading constant one, and the optimal pointwise squared-error envelope is 1/(1 + d)2 .
+          The same errors are realized by uniform measures on unit vectors, with zero tails; one 64-
+          atom example has total strictly between 1.431 and 1.432. A countably supported measure in a
+          separable Hilbert space has a divergent accumulated squared-error series.
+
+
+1        The two proposed bounds
+Let K be a real symmetric positive semideﬁnite matrix with Euclidean operator norm at most one,
+and let x ∈ Rm satisfy
+                              xi ≥ 0,     ∥x∥2 = 1,     Kii ≤ x2i .                         (1)
+Write
+                                  τd (K, x)2 =         min            (x − z)⊤ K(x − z).
+                                                 z∈Rm , | supp z|≤d
+                                                             P
+                                                 d=1 τd (K, x) ≤ 1. Here and below the exponent
+The ﬁrst conjecture in [1, paragraph 1] proposes m−1          2
+
+2 is part of the squared-error notation.
+    For a probability
+                 R
+                       measure µ on the closed unit ball of a real Hilbert space, with Bochner
+barycenter v = a dµ(a), put
+                                                                                         2
+                                                                           X
+                                                                           d
+                                            2
+                                      σd (v) =         inf            v−         cj aj       .
+                                                 a1 ,...,ad ∈supp µ
+                                                     c1 ,...,cd ∈R         j=1
+
+                                                                      P
+The second conjecture in [1, paragraph 2] proposes ∞     d=1 σd (v) ≤ 1. The support is the actual
+                                                                   2
+
+topological support of µ; repetitions and arbitrary real coeﬃcients are permitted.
+   The ﬁrst assertion is introduced by “Prove that”; the second is the source’s stated ultimate
+conjecture. Its intervening weaker claim is the ﬁnite-dimensional estimate τd (K, x)2 ≤ 1/d.
+   The empirical approximation method is due to Maurey; Pisier’s 1981 account uses independent
+samples in the proof of Lemma 2 [2]. Barron [3, Lemma 1, p. 934, (13)] gives the explicit Hilbert
+    ∗
+        ChronoAI Pte Ltd, Singapore.
+    †
+        National University of Singapore; ChronoAI Pte Ltd, Singapore.
+
+
+                                                              1
+convex-hull bound (b2 − ∥f ∥2 )/d for the inﬁmum of the squared error when the atoms have norm
+at most b. Barron, Cohen, Dahmen and DeVore [4, Theorems 2.1–2.2, (2.13), (2.19)] give explicit
+greedy approximation bounds, including the corresponding variance-form rate. These classical
+pointwise estimates do not imply summability. Below, the variable-correlation family determines
+both the sharp pointwise envelope and the leading constant of the accumulated ﬁnite-dimensional
+bound, and a direct-sum construction gives divergence for one countably supported measure.
+
+
+2    Exact minima with variable correlation
+                                                               Pm
+Let Jm be the m × m all-ones matrix and Hm =                       j=1 1/j, with H0 = 0.
+
+Theorem 1. For every integer m ≥ 1 and real 0 < ρ < 1, put a = 1 − ρ, C = a + mρ, Dd = a + dρ,
+and set
+                               aIm + ρJm                1
+                       Km,ρ =             ,     xm = √ (1, . . . , 1).
+                                   m                    m
+These satisfy (1) and ∥Km,ρ ∥2→2 ≤ 1. For every 1 ≤ d ≤ m,
+                                                                         aC(m − d)
+                                    τd (Km,ρ , xm )2 = tm,d (ρ) :=                 .                       (2)
+                                                                           m2 D d
+The minimum is attained on any d-element support by taking
+                                   C
+                         zi = √                  on that support,        zi = 0        elsewhere.          (3)
+                                   mDd
+In Rm+1 , with orthonormal coordinates e0 , e1 , . . . , em , set
+                            √            √                         1 Xm
+                                                                                              1 Xm
+                     ai =       ρ e0 +       a ei ,    µm,ρ =           δa ,           vm =         ai .
+                                                                   m i=1 i                    m i=1
+
+Then σd (vm )2 = tm,d (ρ) for 1 ≤ d ≤ m, and σd (vm )2 = 0 for every d ≥ m. Consequently the two
+accumulated errors are equal to
+                                                                                   !
+                                a(m + b)         Xm
+                                                       1                                           a
+                       Sm (ρ) =          (m + b)           −m ,                               b=     .     (4)
+                                  m2             d=1
+                                                     d + b                                         ρ
+
+For ﬁxed ρ, Sm (ρ) = (1 − ρ) log m + Oρ (1). In particular, neither proposed bound can be replaced
+by any universal ﬁnite constant.
+Proof. For every y ∈ Rm ,                                  P        P
+                                                       a      2             2
+                                         ⊤                 i yi + ρ( i yi )
+                                     y Km,ρ y =               ≥ 0.
+                                                     m
+The eigenvalue on the all-ones direction is C/m = ρ + a/m ≤ 1; on its orthogonal complement
+it is a/m > 0. Thus Km,ρ is a positive deﬁnite contraction. Also (Km,ρ )ii = 1/m = (xm )2i and
+∥xm ∥2 = 1.
+                                                      √                P          P
+    To optimize over all real sparse vectors, put z = m c and deﬁne s = i ci , q = i c2i . Direct
+expansion gives
+                                                                            X
+                                                                            m
+                     (xm − z)⊤ Km,ρ (xm − z) = ρ(1 − s)2 + a                      (1/m − ci )2
+                                                                            i=1
+                                                                                   
+                                                           a       a
+                                                       =ρ+   −2 ρ+   s + ρs2 + aq.                         (5)
+                                                           m       m
+
+                                                               2
+If | supp c| ≤ d and d ≥ 1, Cauchy–Schwarz on the actual nonzero support gives q ≥ s2 /d; this
+includes the zero vector. With s∗ = dC/(mDd ), completing the square yields
+                                                                              !
+                                                          s2                          Dd
+               (xm − z)⊤ Km,ρ (xm − z) − tm,d (ρ) = a q −                         +      (s − s∗ )2 ≥ 0.   (6)
+                                                          d                           d
+
+Taking ci = C/(mDd ) on any d coordinates and zero elsewhere makes both terms vanish. This
+proves the global lower bound and attainment, without restricting signs or allowing only a pre-
+scribed support.
+    Each ai has norm one and the atoms are distinct. Their ﬁnite set is closed, every atom has mass
+1/m, and the complement has measure zero. Hence supp µm,ρ = {a1 , . . . , am }. The ﬁnite measure
+has Bochner barycenter vm . For arbitrary c ∈ Rm the coordinates give
+                                                 2
+                                   X
+                                   m                                   X
+                                                                       m
+                            vm −         ci ai       = ρ(1 − s)2 + a         (1/m − ci )2 .                (7)
+                                   i=1                                 i=1
+
+Any d-tuple of support points consolidates, by summing the coeﬃcients of repeated atoms, to such
+a vector c with at most d nonzero entries. Conversely, enumerate any such support and append
+ﬁxed support points with coeﬃcient zero to obtain exactly d terms. Thus the two optimizing sets
+                                      √
+in (5) and (7) are equal under z = m c. This proves the Hilbert formula. For d ≥ m, use all
+m atoms with coeﬃcients 1/m and then append zero coeﬃcients. The error is zero, its minimum
+possible value.
+    Finally, tm,d (ρ) = a(m + b)(m − d)/(m2 (d + b)) and (m − d)/(d + b) = (m + b)/(d + b) − 1,
+giving (4). For ﬁxed b > 0, integration of the decreasing function 1/(t + b) gives
+
+                                     m+b+1 X m
+                                                 1        m+b
+                               log        ≤         ≤ log     .
+                                      b+1   d=1
+                                                d+b        b
+
+The sum is therefore log m + Ob (1), while (m + b)/m = 1 + Ob (m−1 ). Substitution gives the claimed
+asymptotic. The Hilbert series is an ordinary convergent series with an identically zero tail after
+d = m − 1. The case m = 1 has an empty ﬁnite sum and total zero.
+
+Corollary 2. Both accumulated-error conjectures fail for m = 64, ρ = 1/2.
+
+Proof. At ρ = 1/2, the errors and accumulated total reduce to
+
+                            (m + 1)(m − d)                              m+1                
+             tm,d (1/2) =                  ,              Sm (1/2) =         (m + 1)Hm − 2m .
+                              2m2 (d + 1)                               2m 2
+
+
+Partitioning 2, . . . , 64 into the six blocks 2j−1 < k ≤ 2j gives H64 ≥ 1 + 6/2 = 4. Therefore
+                                                               2145
+                                             S64 (1/2) ≥            > 1.                                   (8)
+                                                               2048
+Exact rational summation further gives 1431/1000 < S64 (1/2) < 1432/1000.
+
+Corollary 3. Every ﬁnite instance satisfying (1) is realized by a probability measure on a ﬁnite
+subset of the Hilbert unit ball, with exactly the same best d-term squared errors for every d ≥ 1.
+
+
+
+
+                                                           3
+Proof. Let B = K 1/2 and retain the indices i with xi > 0. Give bi = Bei /xi mass x2i . These masses
+sum to one, and ∥bi ∥2 = Kii /x2i ≤ 1. When xi = 0, ∥Bei ∥2 = Kii = 0, so Bei = 0. Thus the
+              P                                                      P
+barycenter is xi >0 xi Bei = Bx. Every sparse vector z gives Bz = xi >0 (xi zi )bi ; conversely each
+support combination is of this form, choosing one index for each atom and consolidating repetitions.
+Dropped indices contribute zero. Zero padding gives exactly d terms in either direction. The error
+is ∥B(x − z)∥2 = (x − z)⊤ K(x − z). The actual support is the ﬁnite set of distinct bi with positive
+mass, including zero when it occurs.
+
+Corollary 4. There is a Borel probability measure on the unit sphere of a separable real Hilbert
+          P
+space with ∞         2
+           d=1 σd (v) = +∞.
+                                                                                        L
+Proof. For n ≥ 1 put wn = 2−n and mn = 2n4 . In the Hilbert direct sum H = n≥1 Rmn +1 ,
+                                                       n
+
+
+place the ρ = 1/2 atoms of Theorem 1 in block n, and call the resulting measure and barycenter
+                 P
+µn , vn . Set µ = n≥1 wn µn . The weights sum to one; all atoms have norm one. Distinct atoms
+                                                                                    √
+in the same block have distance one, and those in diﬀerent blocks have distance 2. Their union
+is consequently closed, and is exactly supp µ because each atom has positive mass. The Bochner
+                  P
+barycenter is v = n≥1 wn vn , a norm-absolutely convergent series.
+     Orthogonal projection onto block n sends any d-term approximation to a combination of at
+most d atoms of µn . After dividing its coeﬃcients by wn , this gives σd (v)2 ≥ wn2 σd (vn )2 for every
+d ≥ 1. For the half-correlation family, Sm (1/2) ≥ 12 log m − 2, directly from its harmonic formula
+and Hm ≥ log m. Therefore
+                         n −1
+                        mX
+                                                            n log 2   2
+                                σd (v)2 ≥ wn2 Smn (1/2) ≥           − n −→ +∞.
+                         d=1
+                                                               2     4
+
+Nonnegativity of the errors proves divergence.
+
+
+3    The pointwise estimate and a corrected bound
+The weaker 1/d estimate mentioned in the same source is consistent with the counterexamples. The
+following form also gives a dimension-dependent replacement for the ﬁnite accumulated bound.
+
+Proposition 5. Under (1), for every integer d ≥ 1,
+
+                                                    tr K − x⊤ Kx  1
+                                     τd (K, x)2 ≤                ≤ .                               (9)
+                                                          d       d
+                          P                            ⊤
+Consequently, for m ≥ 2, m−1d=1 τd (K, x) ≤ (tr K − x Kx)Hm−1 ≤ Hm−1 . For a Borel probability
+                                         2
+
+measure on the closed unit ball of a separable real Hilbert space,
+                                              R
+                                                  ∥a∥2 dµ(a) − ∥v∥2  1
+                                   σd (v) ≤
+                                        2
+                                                                    ≤ .                           (10)
+                                                         d           d
+Proof. Choose a random coordinate vector Y = ei /xi with probability x2i over the indices with
+xi > 0. Then EY = x. If xi = 0, diagonal domination and positivity give Kii = 0. Thus
+             P
+E(Y ⊤ KY ) = xi >0 Kii = tr K. For independent copies Y1 , . . . , Yd , their average Z has at most d
+nonzero coordinates, and independence cancels all mixed centered terms:
+
+                                                           E(Y ⊤ KY ) − x⊤ Kx
+                           E[(x − Z)⊤ K(x − Z)] =                             .
+                                                                   d
+
+                                                      4
+The minimum is at most this ﬁnite average of feasible errors. Finally 0 ≤ x⊤ Kx and tr K ≤
+P 2
+   i xi = 1, proving (9).
+     In the Hilbert case, the support has full measure: in a separable metric space its complement
+is a countable union of open null sets. The identity map is bounded and Bochner integrable. Take
+independent A1 , . . . , Ad with law µ and average them. Almost surely these are support points, and
+                                               2
+                            1X d
+                                                       E∥A1 − v∥2   E∥A1 ∥2 − ∥v∥2
+                       E v−       Aj               =              =                .
+                            d j=1                          d              d
+
+The inﬁmum of feasible errors is at most their expectation. This proves (10).
+
+Corollary 6. For √  each ﬁxed d ≥ 1, the supremum of τd (K, x)2 over all admissible ﬁnite dimensions
+and pairs is 1/(1 + d)2 . The same supremum holds for σd (v)2 over Borel probabilities on separable
+Hilbert unit balls.
+                                                                                            R
+Proof. Write t = x⊤ Kx, V = tr K − t in the matrix case, and t = ∥v∥2 , V = ∥a∥2 dµ(a) − t in the
+Hilbert case. In either case t, V ≥ 0 and t + V ≤ 1. Multiply the random average in Proposition 5
+by a real scalar λ. Its expected squared error is (1 − λ)2 t + λ2 V /d. Minimizing over λ gives
+
+                                             tV       t+V           1
+                            τd2 or σd2 ≤          ≤     √     ≤     √ ,
+                                           V + dt   (1 + d) 2   (1 + d)2
+
+with the ﬁrst fraction deﬁned as zero when t = V = 0. For t + V > 0, put u = t/(t + V ); the middle
+inequality follows from
+                                        √                     √        2
+                     1 + (d − 1)u − (1 + d)2 u(1 − u) = (1 + d)u − 1 ≥ 0.
+                                                        √
+For the reverse inequality, hold d ﬁxed, take ρ = 1/(1 +√ d) in Theorem 1, and let m → ∞. Its
+exact minimum tends to ρ(1 − ρ)/(1 − ρ + dρ) = 1/(1 + d)2 .
+
+    For a measure on M distinct support points, its barycenter is a combination of those M points,
+so σd (v) = 0 for d ≥ M . Thus (10) also gives the corrected total bound
+                             ∞
+                             X                 Z                        
+                                   σd (v)2 ≤           ∥a∥2 dµ(a) − ∥v∥2 HM −1 .
+                             d=1
+                                                                      Pm−1
+Corollary 7. For m ≥ 2 let Rm be the supremum of                        d=1 τd (K, x)
+                                                                                        2   over all admissible m-
+dimensional pairs in (1). Then
+
+                                                                    Rm
+                                    Rm ≤ Hm−1 ,                 lim      = 1.
+                                                               m→∞ log m
+
+The same lower examples are ﬁnite atomic Hilbert measures. For separable Hilbert measures every
+ﬁnite preﬁx is bounded by its variance times HN , and the leading constant one cannot be decreased
+uniformly.
+
+Proof. The upper bound is Proposition 5. For m ≥ 3 set k = ⌈log m⌉ ≥ 2 and take ρ = 1/k in
+Theorem 1. Formula (4) becomes
+
+                            (k − 1)(m + k − 1)                                 
+               Sm (1/k) =                      (m + k − 1)(Hm+k−1 − Hk−1 ) − m   .
+                                   km2
+
+                                                           5
+The integral inequalities used above, now with b = k − 1, give
+
+                             Hm+k−1 − Hk−1 = log m − log k + O(1).
+
+Since k/ log m → 1, k/m → 0 and log k/ log m → 0, the displayed formula gives Sm (1/k)/ log m → 1.
+Squeezing between Sm (1/k) and Hm−1 proves the limit. For Hilbert preﬁxes, sum (10) from d = 1
+to N . In the same examples with N = m − 1, the variance is 1 − ∥vm ∥2 = (1 − 1/k)(1 − 1/m) → 1,
+and their totals have ratio one to log m. This also proves sharpness of the variance-normalized
+coeﬃcient.
+
+
+4    Coverage and exact veriﬁcation
+The two conjectures and the weaker estimate occur in the same revision of the posing source. Their
+coverage is as follows.
+
+ Source item or consequence               Mathematical conclusion
+ [1], paragraph 1: ﬁnite accumulated      Refuted-and-corrected: Corollary 2 is a
+ bound                                    counterexample; Proposition 5 supplies the harmonic
+                                          replacement.
+ [1], paragraph 2: Hilbert accumulated    Refuted (explicit ﬁnite atomic counterexample),
+ bound                                    Corollary 2. The ﬁnite-support replacement is the
+                                          variance times HM −1 .
+ [1], paragraph 2: weaker ﬁnite 1/d       Reproved; prior proof: Barron (1993), Lemma 1 [3],
+ claim                                    via Corollary 3. Proposition 5 retains the
+                                          second-moment variance.
+ Finite-to-Hilbert realization            Not posed separately; proved in Corollary 3.
+ Divergent series for one measure         Not posed separately; proved in Corollary 4.
+ Sharp logarithmic leading constant       Not posed; proved in Corollary 7.
+ Optimal pointwise constant for each d    Not posed; proved in Corollary 6.
+
+    The ρ = 1/2, dimension-64 statements have corresponding Lean declarations at a ﬁxed source
+version. In the quadratic-form ﬁle, quadratic gives the quadratic identity, sparse_minimum the
+attained all-real minima, accumulation_gt_one the strict total, and result the negation of the
+full ﬁnite assertion. The namespace is D5.S3.QuadraticForms.AccumulatedSparseRefutation.
+    In the Hilbert-space ﬁle, support_eq and barycenter_eq identify the support and Bochner
+integral. The declaration error_bridge equates quadratic and Hilbert errors. The declarations
+tuple_to_coefficients and coefficients_to_tuple consolidate repeated atoms and pad sparse
+vectors with zero coeﬃcients; errorSet_eq identiﬁes the two optimizing sets. The declarations
+errors_exact, errors_zero and ordinary_sum give the minima and ordinary series total; result
+negates the full Hilbert assertion. Their namespace is D5.S3.HilbertOperators.Approximation.
+AccumulatedSupportRefutation. The variable-ρ, arbitrary-m theorem, the ﬁnite-to-Hilbert real-
+ization, the divergent countable example, the variance bounds, the optimal pointwise constant and
+the sharp logarithmic coeﬃcient have written proofs above. The accompanying verify.py uses
+exact rational arithmetic to check the dimension-64 sum, optimizer values, Gram identities and
+square-completion identities over stated ﬁnite ranges of m, d, ρ.
+
+
+
+
+                                                6
+References
+[1] Ekene E., A bound on accumulated PSD contractions, MathOverﬂow question 509794, revision
+    2, 2 April 2026, paragraphs 1–2. https://mathoverflow.net/revisions/509794/2. Source
+    text licensed CC BY-SA 4.0.
+
+[2] G. Pisier, Remarques sur un résultat non publié de B. Maurey, Séminaire d’analyse fonctionnelle,
+    École Polytechnique, 1980–1981, exposé V, 24 April 1981, pp. 1–12, Lemma 2, pp. V.2–V.3.
+    https://www.numdam.org/item/SAF_1980-1981____A5_0/.
+
+[3] A. R. Barron, Universal approximation bounds for superpositions of a sigmoidal function,
+    IEEE Trans. Inform. Theory 39 (1993), no. 3, 930–945, Lemma 1, p. 934, equation (13).
+    doi:10.1109/18.256500.
+
+[4] A. R. Barron, A. Cohen, W. Dahmen and R. A. DeVore, Approximation and learning by
+    greedy algorithms, Ann. Statist. 36 (2008), no. 1, 64–94. doi:10.1214/009053607000000631.
+    arXiv:0803.1718v1, Theorems 2.1–2.2, equations (2.13), (2.19).
+
+© 2026 Haobo Ma and Wenlin Zhang. This note is licensed under the Creative Commons Attribution 4.0
+International license (CC BY 4.0).
+
+
+
+
+                                                 7
+
